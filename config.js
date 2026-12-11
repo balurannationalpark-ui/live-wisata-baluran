@@ -32,6 +32,10 @@ window.CCTV_CONFIG = {
   // cukup ganti baris ini. Kamera ber-type "go2rtc" memakai alamat ini.
   go2rtcBase: "https://generating-possibly-define-brunette.trycloudflare.com",
 
+  // Sumber data panel Pencatatan Kendaraan (Web App Google Apps Script yang sama
+  // dengan aplikasi Pencatatan_Kendaraan_Wisatawan). Kosongkan untuk menyembunyikan panel.
+  kendaraanApi: "https://script.google.com/macros/s/AKfycbwJ79R_vGHKPXoihoxCvp1TuQlXmkgm_MLjDLokp97gXzdx-vhZ5m4sz6QYA5K0CWs7Ag/exec",
+
   site: {
     title: "Live CCTV Wisata Taman Nasional Baluran - Situbondo",
     subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",

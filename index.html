@@ -9,7 +9,7 @@
   <meta property="og:description" content="Pantau kondisi terkini objek wisata Baluran secara langsung.">
   <meta name="theme-color" content="#1f3d2b">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦬</text></svg>">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261211f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261211g">
 </head>
 <body>
   <header class="hero">
@@ -43,6 +43,31 @@
     <nav class="filters" id="filters" aria-label="Filter area"></nav>
 
     <section id="grid" class="grid" aria-label="Daftar kamera"></section>
+
+    <section class="kendaraan" aria-labelledby="kend-title">
+      <h2 id="kend-title">Pencatatan Kendaraan <span class="kend-upd" id="kend-status">memuat…</span></h2>
+      <div class="kpis">
+        <div class="kpi hero"><div class="lbl">Total di dalam</div><div class="num" id="k-dalam">–</div><div class="sub" id="k-dalam-sub">mobil – · motor –</div></div>
+        <div class="kpi in"><div class="lbl">Masuk hari ini</div><div class="num" id="k-masuk">–</div><div class="sub" id="k-masuk-sub">mobil – · motor –</div></div>
+        <div class="kpi out"><div class="lbl">Keluar hari ini</div><div class="num" id="k-keluar">–</div><div class="sub" id="k-keluar-sub">mobil – · motor –</div></div>
+        <div class="kpi"><div class="lbl">Jam tersibuk</div><div class="num" id="k-puncak">–</div><div class="sub" id="k-puncak-sub">belum ada data</div></div>
+      </div>
+      <div class="kend-main">
+        <div class="kpanel">
+          <h3>Masih di dalam <span id="cnt-dalam">0 kendaraan</span></h3>
+          <div class="kend-list">
+            <table>
+              <thead><tr><th>Jenis</th><th>Jam masuk</th><th>Status</th></tr></thead>
+              <tbody id="inside"><tr><td colspan="3" class="empty">Memuat…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="kpanel">
+          <h3>Kendaraan 7 hari terakhir <span>masuk per hari</span></h3>
+          <div class="kend-chart"><canvas id="cHari" aria-label="Grafik kendaraan masuk 7 hari terakhir"></canvas></div>
+        </div>
+      </div>
+    </section>
 
     <section class="info" aria-labelledby="info-title">
       <h2 id="info-title">Informasi Kunjungan</h2>
@@ -84,7 +109,9 @@
   </dialog>
 
   <script src="assets/vendor/hls.min.js" defer></script>
-  <script src="config.js?v=20261211f" defer></script>
-  <script src="assets/js/app.js?v=20261211f" defer></script>
+  <script src="assets/vendor/chart.umd.js" defer></script>
+  <script src="config.js?v=20261211g" defer></script>
+  <script src="assets/js/app.js?v=20261211g" defer></script>
+  <script src="assets/js/kendaraan.js?v=20261211g" defer></script>
 </body>
 </html>

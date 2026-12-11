@@ -93,6 +93,40 @@ a { color: var(--green-600); }
 .card-body p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
 .updated { font-size: 0.78rem; color: #8a8d85; margin-top: 8px !important; }
 
+/* Pencatatan Kendaraan */
+.kendaraan { margin: 44px 0 0; }
+.kendaraan h2 { color: var(--green-800); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.kend-upd { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.kend-upd.err { color: var(--off); }
+.kpis { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1fr; gap: 16px; }
+.kpi { background: #fff; border-radius: var(--radius); padding: 18px 22px; box-shadow: var(--shadow); }
+.kpi .lbl { font-size: 0.8rem; font-weight: 700; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.kpi .num { font-size: 3.4rem; font-weight: 800; line-height: 1.05; margin-top: 6px; font-variant-numeric: tabular-nums; color: var(--green-800); }
+.kpi .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+.kpi.hero { background: linear-gradient(135deg, #1f7a57, #2d9470); color: #fff; }
+.kpi.hero .lbl, .kpi.hero .sub { color: #d6f0e4; }
+.kpi.hero .num { color: #fff; }
+.kpi.in .num { color: #2a9d6c; }
+.kpi.out .num { color: #d99a1e; }
+.kend-main { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; margin-top: 16px; }
+.kpanel { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; display: flex; flex-direction: column; min-width: 0; }
+.kpanel h3 { margin: 0 0 10px; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+.kpanel h3 span { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.kend-list { max-height: 300px; overflow-y: auto; }
+.kend-list table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.kend-list th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; text-align: left; padding: 6px 8px; border-bottom: 1px solid #e6e1d3; }
+.kend-list td { padding: 8px; border-bottom: 1px solid #f0ece2; }
+.kend-list .empty { color: var(--muted); font-style: italic; text-align: center; padding: 32px 0; }
+.jenis { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
+.jenis.mobil { background: #e3effc; color: #2f6fb6; }
+.jenis.motor { background: #fdf0d8; color: #a8700c; }
+.kend-chart { position: relative; height: 300px; }
+@media (max-width: 900px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .kend-main { grid-template-columns: 1fr; }
+  .kpi .num { font-size: 2.6rem; }
+}
+
 /* Info */
 .info { margin: 48px 0 32px; }
 .info h2 { color: var(--green-800); }
