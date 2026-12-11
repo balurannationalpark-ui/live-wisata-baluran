@@ -71,7 +71,7 @@ a { color: var(--green-600); }
   padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; letter-spacing: 0.04em;
 }
 .badge.online { background: var(--ok); }
-.badge.online::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #fff; margin-right: 6px; animation: pulse 1.4s infinite; }
+.badge.online::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #ff2b2b; box-shadow: 0 0 0 1.5px #fff; vertical-align: 0; margin-right: 6px; animation: pulse 1.4s infinite; }
 .badge.maintenance { background: var(--warn); }
 .badge.offline { background: var(--off); }
 .badge.soon { background: #6b6f68; }
