@@ -81,8 +81,8 @@
       options: {
         responsive: true, maintainAspectRatio: false, animation: { duration: 400 },
         scales: {
-          x: { stacked: true, grid: { display: false } },
-          y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#0000000f" } },
+          x: { grid: { display: false } },
+          y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: "#0000000f" } },
         },
         plugins: { legend: { position: "top", labels: { usePointStyle: true } } },
       },
