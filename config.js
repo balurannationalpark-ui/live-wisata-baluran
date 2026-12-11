@@ -73,7 +73,7 @@ window.CCTV_CONFIG = {
     {
       id: "visitor-parkiran",
       name: "Visitor Parkiran",
-      area: "Balai",
+      area: "Visitor Center",
       description: "Kondisi parkir kendaraan pengunjung.",
       type: "go2rtc",
       src: "visitor-parkiran",
@@ -82,7 +82,7 @@ window.CCTV_CONFIG = {
     {
       id: "pos-portal-barat",
       name: "Pos Portal Barat",
-      area: "Pintu Masuk",
+      area: "Visitor Center",
       description: "Kondisi pos dan lalu lintas di portal barat.",
       type: "go2rtc",
       src: "pos-portal-barat",
@@ -91,7 +91,7 @@ window.CCTV_CONFIG = {
     {
       id: "tikungan-bekol",
       name: "Tikungan Bekol",
-      area: "Bekol",
+      area: "Savana Bekol",
       description: "Kondisi jalan di tikungan menuju Bekol.",
       type: "",
       src: "",
@@ -100,7 +100,7 @@ window.CCTV_CONFIG = {
     {
       id: "menara-bekol-1",
       name: "Menara Bekol 1",
-      area: "Bekol",
+      area: "Savana Bekol",
       description: "Pemandangan Savana Bekol dari menara pandang.",
       type: "go2rtc",
       src: "menara-bekol-1",
