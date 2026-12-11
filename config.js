@@ -33,7 +33,7 @@ window.CCTV_CONFIG = {
   go2rtcBase: "https://cited-texas-package-whose.trycloudflare.com",
 
   site: {
-    title: "Live CCTV Wisata Taman Nasional Baluran",
+    title: "Live CCTV Wisata Taman Nasional Baluran - Situbondo",
     subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",
     // Teks pengumuman di bagian atas. Kosongkan ("") untuk menyembunyikan.
     announcement: "Situs dalam tahap uji coba. Tayangan dapat terputus sewaktu-waktu.",

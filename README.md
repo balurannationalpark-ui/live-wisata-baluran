@@ -1,4 +1,4 @@
-# Live CCTV Wisata Taman Nasional Baluran
+# Live CCTV Wisata Taman Nasional Baluran - Situbondo
 
 Situs statis untuk memantau kondisi objek wisata Taman Nasional Baluran (Pintu Masuk Batangan, Savana Bekol, Hutan Evergreen, Pantai Bama, dan lainnya) melalui CCTV langsung. Di-hosting gratis dengan **GitHub Pages**.
 
