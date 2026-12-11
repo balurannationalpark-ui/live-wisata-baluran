@@ -1,0 +1,277 @@
+(function () {
+  "use strict";
+
+  var cfg = window.CCTV_CONFIG || { site: {}, info: {}, cameras: [] };
+  var cameras = cfg.cameras || [];
+  var activeArea = "Semua";
+  var timers = {};
+
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === "className") node.className = attrs[k];
+      else if (k === "text") node.textContent = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(c); });
+    return node;
+  }
+
+  function setText(id, value) {
+    var n = document.getElementById(id);
+    if (n) n.textContent = value || "";
+  }
+
+  function setLink(id, href) {
+    var n = document.getElementById(id);
+    if (!n) return;
+    if (href) n.href = href; else n.hidden = true;
+  }
+
+  /* ---------- Clock (WIB) ---------- */
+  function tickClock() {
+    var now = new Date();
+    var time = now.toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour12: false });
+    var date = now.toLocaleDateString("id-ID", {
+      timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric",
+    });
+    setText("clock-time", time.replace(/\./g, ":") + " WIB");
+    setText("clock-date", date);
+  }
+
+  /* ---------- Stream helpers ---------- */
+  function youtubeUrl(src) {
+    var params = "autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1";
+    if (/^UC[\w-]{20,}$/.test(src)) {
+      return "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(src) + "&" + params;
+    }
+    var m = String(src).match(/(?:v=|youtu\.be\/|embed\/|live\/)([\w-]{11})/);
+    var id = m ? m[1] : src;
+    return "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?" + params;
+  }
+
+  function withCacheBust(url) {
+    return url + (url.indexOf("?") === -1 ? "?" : "&") + "_t=" + Date.now();
+  }
+
+  function placeholder(icon, title, sub) {
+    return el("div", { className: "placeholder" }, [
+      el("div", { className: "icon", text: icon }),
+      el("strong", { text: title }),
+      sub ? el("small", { text: sub }) : null,
+    ]);
+  }
+
+  // Builds the player element for a camera. onFail is called when the stream fails.
+  function buildPlayer(cam, onFail, key) {
+    var src = cam.src || "";
+    switch (cam.type) {
+      case "youtube":
+        return el("iframe", {
+          src: youtubeUrl(src), title: cam.name, loading: "lazy",
+          allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowfullscreen: "",
+        });
+
+      case "iframe":
+        return el("iframe", { src: src, title: cam.name, loading: "lazy", allow: "autoplay; fullscreen", allowfullscreen: "" });
+
+      case "hls": {
+        var video = el("video", { muted: "", autoplay: "", playsinline: "", controls: "" });
+        video.muted = true;
+        if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = src;
+          video.addEventListener("error", onFail);
+        } else if (window.Hls && window.Hls.isSupported()) {
+          var hls = new window.Hls({ liveDurationInfinity: true, lowLatencyMode: true });
+          hls.loadSource(src);
+          hls.attachMedia(video);
+          hls.on(window.Hls.Events.ERROR, function (_e, data) { if (data.fatal) { hls.destroy(); onFail(); } });
+          video._hls = hls;
+        } else {
+          onFail();
+        }
+        return video;
+      }
+
+      case "mjpeg": {
+        var mj = el("img", { src: src, alt: "Tayangan langsung " + cam.name });
+        mj.addEventListener("error", onFail);
+        return mj;
+      }
+
+      case "snapshot": {
+        var img = el("img", { src: withCacheBust(src), alt: "Gambar terbaru " + cam.name });
+        img.addEventListener("error", onFail);
+        var every = Math.max(2, Number(cam.refresh) || 10) * 1000;
+        clearInterval(timers[key]);
+        timers[key] = setInterval(function () {
+          if (!document.body.contains(img)) { clearInterval(timers[key]); return; }
+          var next = new Image();
+          next.onload = function () { img.src = next.src; markUpdated(cam.id); };
+          next.src = withCacheBust(src);
+        }, every);
+        return img;
+      }
+
+      default:
+        return null;
+    }
+  }
+
+  function destroyMedia(container) {
+    container.querySelectorAll("video").forEach(function (v) {
+      if (v._hls) v._hls.destroy();
+      v.removeAttribute("src");
+      v.load();
+    });
+    container.innerHTML = "";
+  }
+
+  /* ---------- Status ---------- */
+  var runtimeStatus = {};
+
+  function statusOf(cam) {
+    if (runtimeStatus[cam.id]) return runtimeStatus[cam.id];
+    if (!cam.type || !cam.src) return cam.status === "online" || !cam.status ? "soon" : cam.status;
+    return cam.status || "online";
+  }
+
+  var STATUS_LABEL = { online: "LIVE", maintenance: "PERBAIKAN", offline: "TIDAK AKTIF", soon: "SEGERA HADIR" };
+
+  function updateSummary() {
+    var c = { online: 0, maintenance: 0, offline: 0, soon: 0 };
+    cameras.forEach(function (cam) {
+      var s = statusOf(cam);
+      if (s === "online") c.online++;
+      else if (s === "maintenance") c.maintenance++;
+      else if (s === "soon") c.soon++;
+      else c.offline++;
+    });
+    setText("stat-total", String(cameras.length));
+    setText("stat-online", String(c.online));
+    setText("stat-maint", String(c.maintenance));
+    setText("stat-offline", String(c.offline));
+    setText("stat-soon", String(c.soon));
+  }
+
+  function markUpdated(id) {
+    var n = document.querySelector('[data-updated="' + id + '"]');
+    if (n) n.textContent = "Diperbarui " + new Date().toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour12: false }).replace(/\./g, ":") + " WIB";
+  }
+
+  /* ---------- Rendering ---------- */
+  function fillScreen(screen, cam, key) {
+    destroyMedia(screen);
+    var status = statusOf(cam);
+    screen.appendChild(el("span", { className: "badge " + status, text: STATUS_LABEL[status] || status }));
+
+    if (status === "maintenance") {
+      screen.appendChild(placeholder("🛠️", "Kamera sedang dalam perbaikan", "Silakan cek kembali nanti"));
+      return;
+    }
+    if (status === "offline") {
+      screen.appendChild(placeholder("📷", "Kamera tidak aktif", "Tayangan sementara tidak tersedia"));
+      return;
+    }
+    if (status === "soon") {
+      screen.appendChild(placeholder("🎥", "Tayangan segera hadir", cam.area || ""));
+      return;
+    }
+
+    var player = buildPlayer(cam, function () {
+      runtimeStatus[cam.id] = "offline";
+      render();
+    }, key);
+    if (player) screen.appendChild(player);
+  }
+
+  function cardFor(cam) {
+    var screen = el("div", { className: "screen" });
+    fillScreen(screen, cam, "card-" + cam.id);
+
+    if (statusOf(cam) === "online") {
+      var btn = el("button", { className: "expand", type: "button", "aria-label": "Perbesar " + cam.name, text: "⛶ Perbesar" });
+      btn.addEventListener("click", function () { openViewer(cam); });
+      screen.appendChild(btn);
+    }
+
+    return el("article", { className: "card", id: "cam-" + cam.id }, [
+      screen,
+      el("div", { className: "card-body" }, [
+        el("div", { className: "area", text: cam.area || "" }),
+        el("h3", { text: cam.name }),
+        cam.description ? el("p", { text: cam.description }) : null,
+        cam.type === "snapshot" ? el("p", { className: "updated", "data-updated": cam.id, text: "Memuat…" }) : null,
+      ]),
+    ]);
+  }
+
+  function render() {
+    var grid = document.getElementById("grid");
+    destroyMedia(grid);
+    cameras
+      .filter(function (c) { return activeArea === "Semua" || c.area === activeArea; })
+      .forEach(function (cam) { grid.appendChild(cardFor(cam)); });
+    updateSummary();
+  }
+
+  function renderFilters() {
+    var areas = ["Semua"];
+    cameras.forEach(function (c) { if (c.area && areas.indexOf(c.area) === -1) areas.push(c.area); });
+    var nav = document.getElementById("filters");
+    nav.innerHTML = "";
+    if (areas.length <= 2) return;
+    areas.forEach(function (a) {
+      var b = el("button", { type: "button", text: a, className: a === activeArea ? "active" : "" });
+      b.addEventListener("click", function () { activeArea = a; renderFilters(); render(); });
+      nav.appendChild(b);
+    });
+  }
+
+  /* ---------- Viewer ---------- */
+  var viewer = document.getElementById("viewer");
+  var viewerBody = document.getElementById("viewer-body");
+
+  function openViewer(cam) {
+    setText("viewer-title", cam.name);
+    setText("viewer-desc", [cam.area, cam.description].filter(Boolean).join(" · "));
+    fillScreen(viewerBody, cam, "viewer");
+    var v = viewerBody.querySelector("video");
+    if (v) v.muted = false;
+    if (viewer.showModal) viewer.showModal(); else viewer.setAttribute("open", "");
+  }
+
+  function closeViewer() {
+    clearInterval(timers.viewer);
+    destroyMedia(viewerBody);
+    if (viewer.open) viewer.close();
+  }
+
+  document.getElementById("viewer-close").addEventListener("click", closeViewer);
+  viewer.addEventListener("close", function () { clearInterval(timers.viewer); destroyMedia(viewerBody); });
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
+
+  /* ---------- Site info ---------- */
+  var site = cfg.site || {};
+  var info = cfg.info || {};
+  if (site.title) { setText("site-title", site.title); document.title = site.title; }
+  setText("site-subtitle", site.subtitle);
+  if (site.announcement) {
+    var ann = document.getElementById("announcement");
+    ann.textContent = site.announcement;
+    ann.hidden = false;
+  }
+  setText("info-jam", info.jamBuka);
+  setText("info-lokasi", info.lokasi);
+  setText("info-tiket", info.tiket);
+  setText("info-kontak", info.kontak);
+  setLink("info-peta", info.peta);
+  setLink("info-web", info.website);
+  setLink("info-ig", info.instagram);
+  setText("year", String(new Date().getFullYear()));
+
+  tickClock();
+  setInterval(tickClock, 1000);
+  renderFilters();
+  render();
+})();

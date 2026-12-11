@@ -1,0 +1,116 @@
+/*
+ * ==========================================================
+ *  KONFIGURASI CCTV — TAMAN NASIONAL BALURAN
+ *  Edit file ini untuk menambah/mengubah kamera.
+ * ==========================================================
+ *
+ *  Jenis sumber (type) yang didukung:
+ *   - "youtube"  : YouTube Live. Isi `src` dengan ID video live
+ *                  (contoh "jfKfPfyJRdk") ATAU ID channel yang diawali "UC"
+ *                  (otomatis menampilkan siaran live channel tersebut).
+ *   - "hls"      : Stream HLS (.m3u8), misalnya dari NVR/DVR, media server,
+ *                  Restreamer, MediaMTX, dll. Harus HTTPS dan mengizinkan CORS.
+ *   - "mjpeg"    : Stream MJPEG langsung dari kamera (URL HTTPS).
+ *   - "snapshot" : Gambar JPG yang diperbarui berkala. Atur `refresh` (detik).
+ *   - "iframe"   : Halaman pemutar embed lain (mis. dari layanan cloud CCTV).
+ *   - ""         : Belum ada sumber, tampil sebagai "Segera hadir".
+ *
+ *  Status (status):
+ *   - "online"      : normal
+ *   - "maintenance" : sedang perbaikan (stream tidak diputar)
+ *   - "offline"     : tidak aktif (stream tidak diputar)
+ *  Catatan: jika stream gagal dimuat, kamera otomatis ditandai offline.
+ *
+ *  PENTING: GitHub Pages memakai HTTPS, jadi URL stream juga harus HTTPS
+ *  (URL http:// akan diblokir browser).
+ */
+
+window.CCTV_CONFIG = {
+  site: {
+    title: "Live CCTV Wisata Taman Nasional Baluran",
+    subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",
+    // Teks pengumuman di bagian atas. Kosongkan ("") untuk menyembunyikan.
+    announcement: "Situs dalam tahap uji coba. Tayangan kamera akan aktif bertahap.",
+  },
+
+  // Informasi kunjungan. Sesuaikan dengan ketentuan resmi terbaru.
+  info: {
+    jamBuka: "Setiap hari, 07.30 – 16.00 WIB (sesuaikan)",
+    lokasi: "Kec. Banyuputih, Kab. Situbondo, Jawa Timur",
+    tiket: "Lihat ketentuan tarif PNBP terbaru di loket/website resmi",
+    kontak: "Isi nomor/telepon/WA pusat informasi",
+    website: "https://balurannationalpark.id",
+    instagram: "https://www.instagram.com/btn_baluran/",
+    peta: "https://www.google.com/maps/search/?api=1&query=Taman+Nasional+Baluran",
+  },
+
+  cameras: [
+    {
+      id: "gerbang-batangan",
+      name: "Pintu Masuk Batangan",
+      area: "Pintu Masuk",
+      description: "Kondisi antrean dan lalu lintas kendaraan di pintu masuk utama.",
+      type: "",
+      src: "",
+      status: "online",
+    },
+    {
+      id: "savana-bekol",
+      name: "Savana Bekol",
+      area: "Bekol",
+      description: "Hamparan savana ikonik, habitat banteng, rusa, dan merak.",
+      type: "",
+      src: "",
+      status: "online",
+    },
+    {
+      id: "menara-bekol",
+      name: "Menara Pandang Bekol",
+      area: "Bekol",
+      description: "Pemandangan savana dengan latar Gunung Baluran.",
+      type: "",
+      src: "",
+      status: "online",
+    },
+    {
+      id: "hutan-evergreen",
+      name: "Hutan Evergreen",
+      area: "Jalur Batangan–Bekol",
+      description: "Hutan hijau sepanjang tahun di jalur menuju Bekol.",
+      type: "",
+      src: "",
+      status: "online",
+    },
+    {
+      id: "pantai-bama",
+      name: "Pantai Bama",
+      area: "Bama",
+      description: "Kondisi pantai, pengunjung, dan cuaca di Pantai Bama.",
+      type: "",
+      src: "",
+      status: "online",
+    },
+    {
+      id: "mangrove-bama",
+      name: "Trek Mangrove Bama",
+      area: "Bama",
+      description: "Jalur boardwalk mangrove di sekitar Pantai Bama.",
+      type: "",
+      src: "",
+      status: "maintenance",
+    },
+  ],
+};
+
+/*
+ * CONTOH PENGISIAN:
+ *
+ *  { id: "savana-bekol", name: "Savana Bekol", area: "Bekol",
+ *    type: "youtube", src: "jfKfPfyJRdk", status: "online" }
+ *
+ *  { id: "pantai-bama", name: "Pantai Bama", area: "Bama",
+ *    type: "hls", src: "https://stream.contoh.id/bama/index.m3u8", status: "online" }
+ *
+ *  { id: "gerbang", name: "Pintu Masuk Batangan", area: "Pintu Masuk",
+ *    type: "snapshot", src: "https://cctv.contoh.id/gerbang.jpg", refresh: 10, status: "online" }
+ */
