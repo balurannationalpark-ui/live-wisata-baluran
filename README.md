@@ -32,6 +32,11 @@ CCTV IP (Hikvision, Dahua, dll.) umumnya mengeluarkan **RTSP**, yang tidak bisa 
 
 > URL stream **wajib HTTPS**, karena GitHub Pages berjalan di HTTPS.
 
+### Sumber saat ini: go2rtc + Cloudflare Tunnel
+Kamera diambil dari DVR Hikvision oleh go2rtc di laptop kantor, lalu dibuka ke internet lewat Cloudflare Tunnel (hanya jalur menonton). Kamera ber-`type: "go2rtc"` memakai alamat di `go2rtcBase` pada `config.js`.
+
+Alamat Quick Tunnel (`*.trycloudflare.com`) **berubah setiap tunnel dijalankan ulang**. Jalankan `mulai-tunnel.ps1` di laptop, salin alamat baru dari `alamat-tunnel.txt`, lalu ganti `go2rtcBase` di `config.js`. Untuk alamat tetap, gunakan Cloudflare Tunnel dengan akun dan domain.
+
 ## Menjalankan di komputer
 Cukup buka `index.html` di browser, atau jalankan `python3 -m http.server` lalu buka http://localhost:8000.
 

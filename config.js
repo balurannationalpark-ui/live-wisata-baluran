@@ -13,6 +13,8 @@
  *   - "mjpeg"    : Stream MJPEG langsung dari kamera (URL HTTPS).
  *   - "snapshot" : Gambar JPG yang diperbarui berkala. Atur `refresh` (detik).
  *   - "iframe"   : Halaman pemutar embed lain (mis. dari layanan cloud CCTV).
+ *   - "go2rtc"   : Stream dari server go2rtc. Isi `src` dengan nama stream
+ *                  (mis. "savana-bekol"); alamat server diatur di `go2rtcBase`.
  *   - ""         : Belum ada sumber, tampil sebagai "Segera hadir".
  *
  *  Status (status):
@@ -26,6 +28,10 @@
  */
 
 window.CCTV_CONFIG = {
+  // Alamat server go2rtc (Cloudflare Tunnel). Jika alamat tunnel berubah,
+  // cukup ganti baris ini. Kamera ber-type "go2rtc" memakai alamat ini.
+  go2rtcBase: "https://cited-texas-package-whose.trycloudflare.com",
+
   site: {
     title: "Live CCTV Wisata Taman Nasional Baluran",
     subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",
@@ -50,8 +56,8 @@ window.CCTV_CONFIG = {
       name: "Pintu Masuk Batangan",
       area: "Pintu Masuk",
       description: "Kondisi antrean dan lalu lintas kendaraan di pintu masuk utama.",
-      type: "",
-      src: "",
+      type: "go2rtc",
+      src: "gerbang-batangan",
       status: "online",
     },
     {
@@ -59,8 +65,8 @@ window.CCTV_CONFIG = {
       name: "Savana Bekol",
       area: "Bekol",
       description: "Hamparan savana ikonik, habitat banteng, rusa, dan merak.",
-      type: "",
-      src: "",
+      type: "go2rtc",
+      src: "savana-bekol",
       status: "online",
     },
     {
@@ -68,8 +74,8 @@ window.CCTV_CONFIG = {
       name: "Menara Pandang Bekol",
       area: "Bekol",
       description: "Pemandangan savana dengan latar Gunung Baluran.",
-      type: "",
-      src: "",
+      type: "go2rtc",
+      src: "menara-bekol",
       status: "online",
     },
     {
@@ -77,8 +83,8 @@ window.CCTV_CONFIG = {
       name: "Hutan Evergreen",
       area: "Jalur Batangan–Bekol",
       description: "Hutan hijau sepanjang tahun di jalur menuju Bekol.",
-      type: "",
-      src: "",
+      type: "go2rtc",
+      src: "hutan-evergreen",
       status: "online",
     },
     {
@@ -86,8 +92,8 @@ window.CCTV_CONFIG = {
       name: "Pantai Bama",
       area: "Bama",
       description: "Kondisi pantai, pengunjung, dan cuaca di Pantai Bama.",
-      type: "",
-      src: "",
+      type: "go2rtc",
+      src: "pantai-bama",
       status: "online",
     },
     {
@@ -95,9 +101,9 @@ window.CCTV_CONFIG = {
       name: "Trek Mangrove Bama",
       area: "Bama",
       description: "Jalur boardwalk mangrove di sekitar Pantai Bama.",
-      type: "",
-      src: "",
-      status: "maintenance",
+      type: "go2rtc",
+      src: "mangrove-bama",
+      status: "online",
     },
   ],
 };

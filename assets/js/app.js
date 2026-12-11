@@ -65,6 +65,11 @@
   // Builds the player element for a camera. onFail is called when the stream fails.
   function buildPlayer(cam, onFail, key) {
     var src = cam.src || "";
+    if (cam.type === "go2rtc") {
+      var base = String(cfg.go2rtcBase || "").replace(/\/+$/, "");
+      cam = Object.assign({}, cam, { type: "hls", src: base + "/api/stream.m3u8?src=" + encodeURIComponent(src) + "&mp4" });
+      src = cam.src;
+    }
     switch (cam.type) {
       case "youtube":
         return el("iframe", {
@@ -85,7 +90,18 @@
           var hls = new window.Hls({ liveDurationInfinity: true, lowLatencyMode: true });
           hls.loadSource(src);
           hls.attachMedia(video);
-          hls.on(window.Hls.Events.ERROR, function (_e, data) { if (data.fatal) { hls.destroy(); onFail(); } });
+          var retries = 0;
+          hls.on(window.Hls.Events.ERROR, function (_e, data) {
+            if (!data.fatal) return;
+            if (retries < 3 && data.type === window.Hls.ErrorTypes.NETWORK_ERROR) {
+              retries++;
+              setTimeout(function () { hls.startLoad(); }, 2000 * retries);
+            } else if (retries < 3 && data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
+              retries++;
+              hls.recoverMediaError();
+            } else { hls.destroy(); onFail(); }
+          });
+          hls.on(window.Hls.Events.FRAG_LOADED, function () { retries = 0; });
           video._hls = hls;
         } else {
           onFail();
