@@ -134,6 +134,17 @@ a { color: var(--green-600); }
 .info-card { background: #fff; border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); border-top: 4px solid var(--green-600); }
 .info-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--green-800); }
 .info-card p { margin: 0 0 6px; color: var(--muted); }
+.info-card h3 { display: flex; align-items: center; gap: 8px; }
+.ic { width: 18px; height: 18px; }
+.info-card .note { color: var(--off); font-weight: 600; }
+.kontak-card { margin-top: 16px; }
+.kontak { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.kontak a { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid #e6e1d3; border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--sand-light); transition: border-color .15s, background .15s; }
+.kontak a:hover, .kontak a:focus-visible { border-color: var(--green-600); background: #fff; }
+.kontak-ic { width: 28px; height: 28px; flex: none; }
+.kontak-txt { display: flex; flex-direction: column; min-width: 0; }
+.kontak-txt small { color: var(--muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.kontak-txt span { font-weight: 600; overflow-wrap: anywhere; }
 .etiquette { margin-top: 20px; background: var(--green-800); color: #fff; border-radius: var(--radius); padding: 16px 22px; }
 .etiquette h3 { margin: 0 0 6px; color: var(--sand); }
 .etiquette ul { margin: 0; padding-left: 20px; }

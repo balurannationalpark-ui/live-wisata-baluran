@@ -316,12 +316,24 @@
     ann.hidden = false;
   }
   setText("info-jam", info.jamBuka);
+  setText("info-jam-catatan", info.jamCatatan);
   setText("info-lokasi", info.lokasi);
   setText("info-tiket", info.tiket);
-  setText("info-kontak", info.kontak);
   setLink("info-peta", info.peta);
-  setLink("info-web", info.website);
-  setLink("info-ig", info.instagram);
+  setLink("info-tiket-link", info.tiketLink);
+  setText("info-tiket-link", info.tiketLinkText || info.tiketLink);
+
+  var kontakList = document.getElementById("info-kontak");
+  (info.kontak || []).forEach(function (k) {
+    var a = el("a", { href: k.url });
+    if (/^https?:/.test(k.url)) { a.target = "_blank"; a.rel = "noopener"; }
+    a.appendChild(el("img", { src: "assets/img/icons/" + k.icon + ".svg", alt: "", className: "kontak-ic", width: "28", height: "28" }));
+    a.appendChild(el("span", { className: "kontak-txt" }, [
+      el("small", { text: k.label }),
+      el("span", { text: k.text }),
+    ]));
+    kontakList.appendChild(el("li", {}, [a]));
+  });
   setText("year", String(new Date().getFullYear()));
 
   tickClock();

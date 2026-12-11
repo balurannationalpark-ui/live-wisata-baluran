@@ -45,14 +45,24 @@ window.CCTV_CONFIG = {
 
   // Informasi kunjungan. Sesuaikan dengan ketentuan resmi terbaru.
   info: {
-    jamBuka: "Setiap hari, 07.30 – 16.00 WIB (sesuaikan)",
+    jamBuka: "07.30 – 16.00 WIB",
+    jamCatatan: "Setiap hari Senin tutup.",
     lokasi: "Kec. Banyuputih, Kab. Situbondo, Jawa Timur",
-    tiket: "Lihat ketentuan tarif PNBP terbaru di loket/website resmi",
-    kontak: "Isi nomor/telepon/WA pusat informasi",
-    website: "https://balurannationalpark.id",
-    instagram: "https://www.instagram.com/btn_baluran/",
     peta: "https://www.google.com/maps/search/?api=1&query=Taman+Nasional+Baluran",
+    tiket: "Informasi tarif dan pemesanan tiket masuk dapat dilihat dan dilakukan secara online melalui laman Ayo ke Taman Nasional.",
+    tiketLink: "https://ayoketamannasional.kehutanan.go.id",
+    tiketLinkText: "ayoketamannasional.kehutanan.go.id →",
+    // icon: nama file di assets/img/icons (tanpa .svg)
+    kontak: [
+      { icon: "globe", label: "Website", text: "tnbaluran.ksdae.kehutanan.go.id", url: "https://tnbaluran.ksdae.kehutanan.go.id" },
+      { icon: "mail", label: "Email", text: "btn.baluran@kehutanan.go.id", url: "mailto:btn.baluran@kehutanan.go.id" },
+      { icon: "phone", label: "Call Center", text: "0811-2503-3339", url: "tel:+6281125033339" },
+      { icon: "instagram", label: "Instagram", text: "@btn_baluran", url: "https://www.instagram.com/btn_baluran/" },
+      { icon: "tiktok", label: "TikTok", text: "@tamannasionalbaluran", url: "https://www.tiktok.com/@tamannasionalbaluran" },
+      { icon: "facebook", label: "Facebook", text: "Taman Nasional Baluran", url: "https://www.facebook.com/share/1EFtCqjEoT/" },
+    ],
   },
+
 
   cameras: [
     // Urutan mengikuti nama kamera di DVR. Kamera ruang kantor (ch 1 & 4) tidak ditampilkan.
