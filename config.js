@@ -45,7 +45,7 @@ window.CCTV_CONFIG = {
 
   // Informasi kunjungan. Sesuaikan dengan ketentuan resmi terbaru.
   info: {
-    jamBuka: "07.30 – 16.00 WIB",
+    jamBuka: "Selasa – Minggu, 07.30 – 16.00 WIB",
     jamCatatan: "Setiap hari Senin tutup.",
     lokasi: "Kec. Banyuputih, Kab. Situbondo, Jawa Timur",
     peta: "https://www.google.com/maps/search/?api=1&query=Taman+Nasional+Baluran",
