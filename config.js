@@ -51,13 +51,42 @@ window.CCTV_CONFIG = {
   },
 
   cameras: [
+    // Nama mengikuti label kamera di DVR. Channel 1 dan 4 (ruang kantor)
+    // sengaja TIDAK ditampilkan dan sudah dinonaktifkan di go2rtc.
     {
-      id: "gerbang-batangan",
-      name: "Pintu Masuk Batangan",
+      id: "pos-portal-barat",
+      name: "Pos Portal Barat",
       area: "Pintu Masuk",
-      description: "Kondisi antrean dan lalu lintas kendaraan di pintu masuk utama.",
+      description: "Kondisi pos dan lalu lintas di portal barat.",
       type: "go2rtc",
-      src: "gerbang-batangan",
+      src: "savana-bekol", // DVR channel 2
+      status: "online",
+    },
+    {
+      id: "menara-pandang",
+      name: "Menara Pandang",
+      area: "Hutan",
+      description: "Pemandangan kawasan hutan dari menara pandang.",
+      type: "go2rtc",
+      src: "menara-bekol", // DVR channel 3
+      status: "online",
+    },
+    {
+      id: "menara-batangan",
+      name: "Menara Batangan",
+      area: "Batangan",
+      description: "Pemandangan dari menara di kawasan Batangan.",
+      type: "go2rtc",
+      src: "pantai-bama", // DVR channel 5
+      status: "online",
+    },
+    {
+      id: "menara-bekol",
+      name: "Menara Bekol",
+      area: "Bekol",
+      description: "Pemandangan Savana Bekol dari menara pandang.",
+      type: "go2rtc",
+      src: "mangrove-bama", // DVR channel 6
       status: "online",
     },
     {
@@ -65,26 +94,8 @@ window.CCTV_CONFIG = {
       name: "Savana Bekol",
       area: "Bekol",
       description: "Hamparan savana ikonik, habitat banteng, rusa, dan merak.",
-      type: "go2rtc",
-      src: "savana-bekol",
-      status: "online",
-    },
-    {
-      id: "menara-bekol",
-      name: "Menara Pandang Bekol",
-      area: "Bekol",
-      description: "Pemandangan savana dengan latar Gunung Baluran.",
-      type: "go2rtc",
-      src: "menara-bekol",
-      status: "online",
-    },
-    {
-      id: "hutan-evergreen",
-      name: "Hutan Evergreen",
-      area: "Jalur Batangan–Bekol",
-      description: "Hutan hijau sepanjang tahun di jalur menuju Bekol.",
-      type: "go2rtc",
-      src: "hutan-evergreen",
+      type: "",
+      src: "",
       status: "online",
     },
     {
@@ -92,17 +103,8 @@ window.CCTV_CONFIG = {
       name: "Pantai Bama",
       area: "Bama",
       description: "Kondisi pantai, pengunjung, dan cuaca di Pantai Bama.",
-      type: "go2rtc",
-      src: "pantai-bama",
-      status: "online",
-    },
-    {
-      id: "mangrove-bama",
-      name: "Trek Mangrove Bama",
-      area: "Bama",
-      description: "Jalur boardwalk mangrove di sekitar Pantai Bama.",
-      type: "go2rtc",
-      src: "mangrove-bama",
+      type: "",
+      src: "",
       status: "online",
     },
   ],

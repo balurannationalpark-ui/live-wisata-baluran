@@ -85,10 +85,8 @@
         var video = el("video", { muted: "", autoplay: "", playsinline: "", controls: "" });
         video.muted = true;
         video.addEventListener("playing", onOk);
-        if (video.canPlayType("application/vnd.apple.mpegurl")) {
-          video.src = src;
-          video.addEventListener("error", onFail);
-        } else if (window.Hls && window.Hls.isSupported()) {
+        // Utamakan hls.js; pemutar HLS bawaan browser hanya cadangan (mis. iPhone lama).
+        if (window.Hls && window.Hls.isSupported()) {
           var hls = new window.Hls({ liveDurationInfinity: true, lowLatencyMode: true });
           hls.loadSource(src);
           hls.attachMedia(video);
@@ -105,6 +103,9 @@
           });
           hls.on(window.Hls.Events.FRAG_LOADED, function () { retries = 0; onOk(); });
           video._hls = hls;
+        } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+          video.src = src;
+          video.addEventListener("error", onFail);
         } else {
           onFail();
         }
