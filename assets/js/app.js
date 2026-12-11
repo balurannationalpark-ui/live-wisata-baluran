@@ -63,7 +63,8 @@
   }
 
   // Builds the player element for a camera. onFail is called when the stream fails.
-  function buildPlayer(cam, onFail, key) {
+  function buildPlayer(cam, onFail, key, onOk) {
+    onOk = onOk || function () {};
     var src = cam.src || "";
     if (cam.type === "go2rtc") {
       var base = String(cfg.go2rtcBase || "").replace(/\/+$/, "");
@@ -83,6 +84,7 @@
       case "hls": {
         var video = el("video", { muted: "", autoplay: "", playsinline: "", controls: "" });
         video.muted = true;
+        video.addEventListener("playing", onOk);
         if (video.canPlayType("application/vnd.apple.mpegurl")) {
           video.src = src;
           video.addEventListener("error", onFail);
@@ -101,7 +103,7 @@
               hls.recoverMediaError();
             } else { hls.destroy(); onFail(); }
           });
-          hls.on(window.Hls.Events.FRAG_LOADED, function () { retries = 0; });
+          hls.on(window.Hls.Events.FRAG_LOADED, function () { retries = 0; onOk(); });
           video._hls = hls;
         } else {
           onFail();
@@ -112,12 +114,14 @@
       case "mjpeg": {
         var mj = el("img", { src: src, alt: "Tayangan langsung " + cam.name });
         mj.addEventListener("error", onFail);
+        mj.addEventListener("load", onOk);
         return mj;
       }
 
       case "snapshot": {
         var img = el("img", { src: withCacheBust(src), alt: "Gambar terbaru " + cam.name });
         img.addEventListener("error", onFail);
+        img.addEventListener("load", onOk);
         var every = Math.max(2, Number(cam.refresh) || 10) * 1000;
         clearInterval(timers[key]);
         timers[key] = setInterval(function () {
@@ -147,7 +151,6 @@
   var runtimeStatus = {};
 
   function statusOf(cam) {
-    if (runtimeStatus[cam.id]) return runtimeStatus[cam.id];
     if (!cam.type || !cam.src) return cam.status === "online" || !cam.status ? "soon" : cam.status;
     return cam.status || "online";
   }
@@ -157,7 +160,7 @@
   function updateSummary() {
     var c = { online: 0, maintenance: 0, offline: 0, soon: 0 };
     cameras.forEach(function (cam) {
-      var s = statusOf(cam);
+      var s = runtimeStatus[cam.id] || statusOf(cam);
       if (s === "online") c.online++;
       else if (s === "maintenance") c.maintenance++;
       else if (s === "soon") c.soon++;
@@ -194,11 +197,44 @@
       return;
     }
 
+    var badge = screen.querySelector(".badge");
+    var delay = key === "viewer" ? 0 : (startIndex++ % 6) * 1200; // jeda agar DVR tidak dibanjiri
+    setTimeout(function () { attachPlayer(screen, badge, cam, key, 0); }, delay);
+  }
+
+  var startIndex = 0;
+
+  function setRuntime(cam, badge, status) {
+    if ((runtimeStatus[cam.id] || "online") === status) return;
+    if (status === "online") delete runtimeStatus[cam.id]; else runtimeStatus[cam.id] = status;
+    badge.className = "badge " + status;
+    badge.textContent = STATUS_LABEL[status];
+    updateSummary();
+  }
+
+  // Memasang pemutar; jika gagal, coba ulang otomatis (cepat 3x, lalu tiap 30 detik).
+  function attachPlayer(screen, badge, cam, key, attempt) {
+    if (!document.body.contains(screen)) return;
+    var done = false;
     var player = buildPlayer(cam, function () {
-      runtimeStatus[cam.id] = "offline";
-      render();
-    }, key);
-    if (player) screen.appendChild(player);
+      if (done) return;
+      done = true;
+      if (player && player._hls) { try { player._hls.destroy(); } catch (e) { /* sudah dihentikan */ } }
+      if (player && player.parentNode) player.parentNode.removeChild(player);
+      attempt++;
+      if (attempt >= 3) {
+        setRuntime(cam, badge, "offline");
+        if (!screen.querySelector(".placeholder")) {
+          screen.appendChild(placeholder("📷", "Tayangan terputus", "Menyambungkan ulang otomatis…"));
+        }
+      }
+      setTimeout(function () { attachPlayer(screen, badge, cam, key, attempt); }, attempt < 3 ? 3000 * attempt : 30000);
+    }, key, function () {
+      var ph = screen.querySelector(".placeholder");
+      if (ph) ph.parentNode.removeChild(ph);
+      setRuntime(cam, badge, "online");
+    });
+    if (player) screen.insertBefore(player, badge);
   }
 
   function cardFor(cam) {
@@ -225,6 +261,7 @@
   function render() {
     var grid = document.getElementById("grid");
     destroyMedia(grid);
+    startIndex = 0;
     cameras
       .filter(function (c) { return activeArea === "Semua" || c.area === activeArea; })
       .forEach(function (cam) { grid.appendChild(cardFor(cam)); });
