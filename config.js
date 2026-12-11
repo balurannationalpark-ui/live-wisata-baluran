@@ -30,7 +30,7 @@
 window.CCTV_CONFIG = {
   // Alamat server go2rtc (Cloudflare Tunnel). Jika alamat tunnel berubah,
   // cukup ganti baris ini. Kamera ber-type "go2rtc" memakai alamat ini.
-  go2rtcBase: "https://cited-texas-package-whose.trycloudflare.com",
+  go2rtcBase: "https://generating-possibly-define-brunette.trycloudflare.com",
 
   site: {
     title: "Live CCTV Wisata Taman Nasional Baluran - Situbondo",
@@ -51,58 +51,66 @@ window.CCTV_CONFIG = {
   },
 
   cameras: [
-    // Nama mengikuti label kamera di DVR. Channel 1 dan 4 (ruang kantor)
-    // sengaja TIDAK ditampilkan dan sudah dinonaktifkan di go2rtc.
+    // Urutan mengikuti nama kamera di DVR. Kamera ruang kantor (ch 1 & 4) tidak ditampilkan.
+    {
+      id: "pintu-masuk-balai",
+      name: "Pintu Masuk Balai",
+      area: "Balai",
+      description: "Kendaraan dan pengunjung yang masuk area Balai.",
+      type: "go2rtc",
+      src: "pintu-masuk-balai",
+      status: "online",
+    },
+    {
+      id: "pintu-keluar-balai",
+      name: "Pintu Keluar Balai",
+      area: "Balai",
+      description: "Kendaraan dan pengunjung yang keluar area Balai.",
+      type: "go2rtc",
+      src: "pintu-keluar-balai",
+      status: "online",
+    },
+    {
+      id: "visitor-parkiran",
+      name: "Visitor Parkiran",
+      area: "Balai",
+      description: "Kondisi parkir kendaraan pengunjung.",
+      type: "go2rtc",
+      src: "visitor-parkiran",
+      status: "online",
+    },
     {
       id: "pos-portal-barat",
       name: "Pos Portal Barat",
       area: "Pintu Masuk",
       description: "Kondisi pos dan lalu lintas di portal barat.",
       type: "go2rtc",
-      src: "savana-bekol", // DVR channel 2
+      src: "pos-portal-barat",
       status: "online",
     },
     {
-      id: "menara-pandang",
-      name: "Menara Pandang",
-      area: "Hutan",
-      description: "Pemandangan kawasan hutan dari menara pandang.",
-      type: "go2rtc",
-      src: "menara-bekol", // DVR channel 3
-      status: "online",
-    },
-    {
-      id: "menara-batangan",
-      name: "Menara Batangan",
-      area: "Batangan",
-      description: "Pemandangan dari menara di kawasan Batangan.",
-      type: "go2rtc",
-      src: "pantai-bama", // DVR channel 5
-      status: "online",
-    },
-    {
-      id: "menara-bekol",
-      name: "Menara Bekol",
+      id: "tikungan-bekol",
+      name: "Tikungan Bekol",
       area: "Bekol",
-      description: "Pemandangan Savana Bekol dari menara pandang.",
-      type: "go2rtc",
-      src: "mangrove-bama", // DVR channel 6
-      status: "online",
-    },
-    {
-      id: "savana-bekol",
-      name: "Savana Bekol",
-      area: "Bekol",
-      description: "Hamparan savana ikonik, habitat banteng, rusa, dan merak.",
+      description: "Kondisi jalan di tikungan menuju Bekol.",
       type: "",
       src: "",
       status: "online",
     },
     {
-      id: "pantai-bama",
-      name: "Pantai Bama",
+      id: "menara-bekol-1",
+      name: "Menara Bekol 1",
+      area: "Bekol",
+      description: "Pemandangan Savana Bekol dari menara pandang.",
+      type: "go2rtc",
+      src: "menara-bekol-1",
+      status: "online",
+    },
+    {
+      id: "bama",
+      name: "Bama",
       area: "Bama",
-      description: "Kondisi pantai, pengunjung, dan cuaca di Pantai Bama.",
+      description: "Kondisi Pantai Bama dan sekitarnya.",
       type: "",
       src: "",
       status: "online",
