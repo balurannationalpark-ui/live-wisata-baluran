@@ -20,12 +20,9 @@ a { color: var(--green-600); }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
 
 /* Brand */
-.brand { margin-bottom: 22px; }
-.logo { height: 72px; width: auto; display: block; }
-.footer-inner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.footer-inner p { margin: 0; }
-.logo-footer { height: 36px; width: auto; opacity: 0.85; }
-@media (max-width: 600px) { .logo { height: 48px; } }
+.brand { margin-bottom: 18px; }
+.logo { height: 50px; width: auto; display: block; }
+@media (max-width: 600px) { .logo { height: 38px; } }
 
 /* Hero */
 .hero {
