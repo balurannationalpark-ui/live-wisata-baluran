@@ -36,7 +36,7 @@ window.CCTV_CONFIG = {
     title: "Live CCTV Wisata Taman Nasional Baluran",
     subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",
     // Teks pengumuman di bagian atas. Kosongkan ("") untuk menyembunyikan.
-    announcement: "Situs dalam tahap uji coba. Tayangan kamera akan aktif bertahap.",
+    announcement: "Situs dalam tahap uji coba. Tayangan dapat terputus sewaktu-waktu.",
   },
 
   // Informasi kunjungan. Sesuaikan dengan ketentuan resmi terbaru.
