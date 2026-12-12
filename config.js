@@ -28,6 +28,7 @@
  */
 
 window.CCTV_CONFIG = {
+  // Cadangan: alamat server go2rtc (Cloudflare Tunnel). Saat ini kamera memakai YouTube Live.
   // Alamat server go2rtc (Cloudflare Tunnel). Jika alamat tunnel berubah,
   // cukup ganti baris ini. Kamera ber-type "go2rtc" memakai alamat ini.
   go2rtcBase: "https://float-wheel-bouquet-lynn.trycloudflare.com",
@@ -71,8 +72,8 @@ window.CCTV_CONFIG = {
       name: "Pintu Masuk Balai",
       area: "Balai",
       description: "Kendaraan dan pengunjung yang masuk area Balai.",
-      type: "go2rtc",
-      src: "pintu-masuk-balai",
+      type: "youtube",
+      src: "768G3M9v-Lg",
       status: "online",
     },
     {
@@ -80,8 +81,8 @@ window.CCTV_CONFIG = {
       name: "Pintu Keluar Balai",
       area: "Balai",
       description: "Kendaraan dan pengunjung yang keluar area Balai.",
-      type: "go2rtc",
-      src: "pintu-keluar-balai",
+      type: "youtube",
+      src: "iBcRBM_KJB4",
       status: "online",
     },
     {
@@ -89,8 +90,8 @@ window.CCTV_CONFIG = {
       name: "Visitor Parkiran",
       area: "Visitor Center",
       description: "Kondisi parkir kendaraan pengunjung.",
-      type: "go2rtc",
-      src: "visitor-parkiran",
+      type: "youtube",
+      src: "Nok3__HXEG0",
       status: "online",
     },
     {
@@ -98,8 +99,8 @@ window.CCTV_CONFIG = {
       name: "Pos Portal Barat",
       area: "Visitor Center",
       description: "Kondisi pos dan lalu lintas di portal barat.",
-      type: "go2rtc",
-      src: "pos-portal-barat",
+      type: "youtube",
+      src: "2D7BgOHb940",
       status: "online",
     },
     {
@@ -116,8 +117,8 @@ window.CCTV_CONFIG = {
       name: "Menara Bekol 1",
       area: "Savana Bekol",
       description: "Pemandangan Savana Bekol dari menara pandang.",
-      type: "go2rtc",
-      src: "menara-bekol-1",
+      type: "youtube",
+      src: "wwvbegA-ZDU",
       status: "online",
     },
     {
