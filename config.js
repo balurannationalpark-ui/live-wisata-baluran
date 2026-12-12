@@ -40,7 +40,7 @@ window.CCTV_CONFIG = {
     title: "Live CCTV Wisata Taman Nasional Baluran - Situbondo",
     subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",
     // Teks pengumuman di bagian atas. Kosongkan ("") untuk menyembunyikan.
-    announcement: "Situs dalam tahap uji coba. Tayangan dapat terputus sewaktu-waktu.",
+    announcement: "Tayangan CCTV sementara dinonaktifkan dan akan kembali segera.",
   },
 
   // Informasi kunjungan. Sesuaikan dengan ketentuan resmi terbaru.
@@ -73,7 +73,7 @@ window.CCTV_CONFIG = {
       description: "Kendaraan dan pengunjung yang masuk area Balai.",
       type: "go2rtc",
       src: "pintu-masuk-balai",
-      status: "online",
+      status: "offline",
     },
     {
       id: "pintu-keluar-balai",
@@ -82,7 +82,7 @@ window.CCTV_CONFIG = {
       description: "Kendaraan dan pengunjung yang keluar area Balai.",
       type: "go2rtc",
       src: "pintu-keluar-balai",
-      status: "online",
+      status: "offline",
     },
     {
       id: "visitor-parkiran",
@@ -91,7 +91,7 @@ window.CCTV_CONFIG = {
       description: "Kondisi parkir kendaraan pengunjung.",
       type: "go2rtc",
       src: "visitor-parkiran",
-      status: "online",
+      status: "offline",
     },
     {
       id: "pos-portal-barat",
@@ -100,7 +100,7 @@ window.CCTV_CONFIG = {
       description: "Kondisi pos dan lalu lintas di portal barat.",
       type: "go2rtc",
       src: "pos-portal-barat",
-      status: "online",
+      status: "offline",
     },
     {
       id: "tikungan-bekol",
@@ -118,7 +118,7 @@ window.CCTV_CONFIG = {
       description: "Pemandangan Savana Bekol dari menara pandang.",
       type: "go2rtc",
       src: "menara-bekol-1",
-      status: "online",
+      status: "offline",
     },
     {
       id: "bama",
