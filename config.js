@@ -30,7 +30,7 @@
 window.CCTV_CONFIG = {
   // Alamat server go2rtc (Cloudflare Tunnel). Jika alamat tunnel berubah,
   // cukup ganti baris ini. Kamera ber-type "go2rtc" memakai alamat ini.
-  go2rtcBase: "https://weeks-hey-midwest-wall.trycloudflare.com",
+  go2rtcBase: "https://saving-knowing-saints-gold.trycloudflare.com",
 
   // Sumber data panel Pencatatan Kendaraan (Web App Google Apps Script yang sama
   // dengan aplikasi Pencatatan_Kendaraan_Wisatawan). Kosongkan untuk menyembunyikan panel.
