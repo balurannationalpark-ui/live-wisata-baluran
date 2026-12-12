@@ -42,6 +42,8 @@
   /* ---------- Stream helpers ---------- */
   function youtubeUrl(src) {
     var params = "autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1";
+    var ch = String(src).match(/channel\/(UC[\w-]{20,})/);
+    if (ch) src = ch[1];
     if (/^UC[\w-]{20,}$/.test(src)) {
       return "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(src) + "&" + params;
     }
@@ -199,7 +201,7 @@
     }
 
     var badge = screen.querySelector(".badge");
-    var delay = key === "viewer" ? 0 : (startIndex++ % 6) * 1200; // jeda agar DVR tidak dibanjiri
+    var delay = (key === "viewer" || cam.type === "youtube") ? 0 : (startIndex++ % 6) * 1200; // jeda agar DVR tidak dibanjiri
     setTimeout(function () { attachPlayer(screen, badge, cam, key, 0); }, delay);
   }
 
@@ -338,6 +340,58 @@
 
   tickClock();
   setInterval(tickClock, 1000);
-  renderFilters();
-  render();
+  /* ---------- Tautan kamera dari Google Sheet ---------- */
+  // Kolom sheet: id | nama_kamera | tautan_youtube | catatan
+  function parseCSV(text) {
+    var rows = [], row = [], cell = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+        else if (c === '"') q = false;
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  function terapkanTautan(rows) {
+    var changed = false;
+    rows.slice(1).forEach(function (r) {
+      var id = (r[0] || "").trim(), url = (r[2] || "").trim();
+      var cam = cameras.filter(function (c) { return c.id === id; })[0];
+      if (!cam) return;
+      var type = "", src = "";
+      if (/youtube\.com|youtu\.be/.test(url)) { type = "youtube"; src = url; }
+      else if (/\.m3u8(\?|$)/.test(url)) { type = "hls"; src = url; }
+      if (cam.type !== type || cam.src !== src) { cam.type = type; cam.src = src; changed = true; }
+    });
+    return changed;
+  }
+
+  function muatTautan() {
+    if (!cfg.tautanSheetId) return Promise.resolve(false);
+    var url = "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(cfg.tautanSheetId) +
+      "/gviz/tq?tqx=out:csv&_=" + Date.now();
+    var timeout = new Promise(function (res) { setTimeout(function () { res(null); }, 5000); });
+    var req = fetch(url, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .catch(function (e) { console.warn("Sheet tautan tidak terbaca, memakai config.js", e); return null; });
+    return Promise.race([req, timeout]).then(function (t) { return t ? terapkanTautan(parseCSV(t)) : false; });
+  }
+
+  muatTautan().then(function () {
+    renderFilters();
+    render();
+  });
+  // Periksa sheet tiap 5 menit; muat ulang kamera hanya bila tautan berubah
+  setInterval(function () {
+    muatTautan().then(function (changed) { if (changed) render(); });
+  }, 5 * 60 * 1000);
 })();

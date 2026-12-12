@@ -37,6 +37,11 @@ window.CCTV_CONFIG = {
   // dengan aplikasi Pencatatan_Kendaraan_Wisatawan). Kosongkan untuk menyembunyikan panel.
   kendaraanApi: "https://script.google.com/macros/s/AKfycbwJ79R_vGHKPXoihoxCvp1TuQlXmkgm_MLjDLokp97gXzdx-vhZ5m4sz6QYA5K0CWs7Ag/exec",
 
+  // ID Google Sheet "Tautan Live CCTV TN Baluran". Tautan YouTube tiap kamera diambil dari
+  // sheet ini (kolom id, nama_kamera, tautan_youtube). Ganti tautan cukup di sheet, tanpa GitHub.
+  // Jika sheet tidak terbaca, situs memakai type/src di daftar kamera di bawah.
+  tautanSheetId: "135pXa1PzBhI_O_Kkavo5tJ2VOj7kUp3NYJIBIolZCi4",
+
   site: {
     title: "Live CCTV Wisata Taman Nasional Baluran - Situbondo",
     subtitle: "Pantau kondisi terkini objek wisata Baluran secara langsung",
