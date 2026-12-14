@@ -113,8 +113,8 @@ window.CCTV_CONFIG = {
       name: "Tikungan Bekol",
       area: "Savana Bekol",
       description: "Kondisi jalan di tikungan menuju Bekol.",
-      type: "",
-      src: "",
+      type: "youtube",
+      src: "0jwVAhCcoiA",
       status: "online",
     },
     {
