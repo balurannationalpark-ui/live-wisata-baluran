@@ -78,7 +78,7 @@ window.CCTV_CONFIG = {
       area: "Balai",
       description: "Kendaraan dan pengunjung yang masuk area Balai.",
       type: "youtube",
-      src: "lyTBnBCXLgQ",
+      src: "R2zN4c2zxbw",
       status: "online",
     },
     {
@@ -87,7 +87,7 @@ window.CCTV_CONFIG = {
       area: "Balai",
       description: "Kendaraan dan pengunjung yang keluar area Balai.",
       type: "youtube",
-      src: "f0myMy1HBGc",
+      src: "ftGp3Ikh03s",
       status: "online",
     },
     {
@@ -96,7 +96,7 @@ window.CCTV_CONFIG = {
       area: "Visitor Center",
       description: "Kondisi parkir kendaraan pengunjung.",
       type: "youtube",
-      src: "ozsgbsa7ljw",
+      src: "779wmmbjJxU",
       status: "online",
     },
     {
@@ -114,7 +114,7 @@ window.CCTV_CONFIG = {
       area: "Savana Bekol",
       description: "Kondisi jalan di tikungan menuju Bekol.",
       type: "youtube",
-      src: "tnGtO4C3Q9U",
+      src: "4hyUIPb4pxg",
       status: "online",
     },
     {
@@ -123,7 +123,7 @@ window.CCTV_CONFIG = {
       area: "Savana Bekol",
       description: "Pemandangan Savana Bekol dari menara pandang.",
       type: "youtube",
-      src: "A4qDtyNpaiM",
+      src: "a4luAsiQHzE",
       status: "online",
     },
     {
