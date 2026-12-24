@@ -110,9 +110,9 @@ window.CCTV_CONFIG = {
     },
     {
       id: "depan-musola",
-      name: "Depan Musola",
+      name: "Jalan Masuk Wisata",
       area: "Balai",
-      description: "Jalan dan area parkir di kompleks Balai.",
+      description: "Jalan masuk kawasan wisata dan area parkir di kompleks Balai.",
       type: "",
       src: "",
       status: "online",
