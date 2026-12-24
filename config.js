@@ -91,6 +91,15 @@ window.CCTV_CONFIG = {
       status: "online",
     },
     {
+      id: "depan-musola",
+      name: "Depan Musola",
+      area: "Balai",
+      description: "Jalan dan area parkir di kompleks Balai.",
+      type: "",
+      src: "",
+      status: "online",
+    },
+    {
       id: "visitor-parkiran",
       name: "Visitor Parkiran",
       area: "Visitor Center",
@@ -124,6 +133,15 @@ window.CCTV_CONFIG = {
       description: "Pemandangan Savana Bekol dari menara pandang.",
       type: "youtube",
       src: "25nKSVwrA3U",
+      status: "online",
+    },
+    {
+      id: "menara-bekol-2",
+      name: "Menara Bekol 2",
+      area: "Savana Bekol",
+      description: "Pemandangan Savana Bekol dari menara pandang.",
+      type: "",
+      src: "",
       status: "online",
     },
     {
