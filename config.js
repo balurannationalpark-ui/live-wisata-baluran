@@ -71,7 +71,25 @@ window.CCTV_CONFIG = {
 
 
   cameras: [
-    // Urutan mengikuti nama kamera di DVR. Kamera ruang kantor (ch 1 & 4) tidak ditampilkan.
+    // Urutan sesuai permintaan pengelola (24 Des). Kamera ruang kantor (ch 1 & 4) tidak ditampilkan.
+    {
+      id: "menara-bekol-1",
+      name: "Menara Bekol 1",
+      area: "Savana Bekol",
+      description: "Pemandangan Savana Bekol dari menara pandang.",
+      type: "youtube",
+      src: "25nKSVwrA3U",
+      status: "online",
+    },
+    {
+      id: "menara-bekol-2",
+      name: "Menara Bekol 2",
+      area: "Savana Bekol",
+      description: "Pemandangan Savana Bekol dari menara pandang.",
+      type: "",
+      src: "",
+      status: "online",
+    },
     {
       id: "pintu-masuk-balai",
       name: "Pintu Masuk Balai",
@@ -124,24 +142,6 @@ window.CCTV_CONFIG = {
       description: "Kondisi jalan di tikungan menuju Bekol.",
       type: "youtube",
       src: "7csorrlVwcY",
-      status: "online",
-    },
-    {
-      id: "menara-bekol-1",
-      name: "Menara Bekol 1",
-      area: "Savana Bekol",
-      description: "Pemandangan Savana Bekol dari menara pandang.",
-      type: "youtube",
-      src: "25nKSVwrA3U",
-      status: "online",
-    },
-    {
-      id: "menara-bekol-2",
-      name: "Menara Bekol 2",
-      area: "Savana Bekol",
-      description: "Pemandangan Savana Bekol dari menara pandang.",
-      type: "",
-      src: "",
       status: "online",
     },
     {
