@@ -83,7 +83,7 @@ window.CCTV_CONFIG = {
     },
     {
       id: "menara-bekol-2",
-      name: "Menara Bekol 2",
+      name: "Menara Bekol 3",
       area: "Savana Bekol",
       description: "Pemandangan Savana Bekol dari menara pandang.",
       type: "",
